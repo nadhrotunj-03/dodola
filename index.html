@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>dodola</title>
+
+    <!-- Font dari Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+
+    <!-- File CSS external -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- [A] HEADER & MENU -->
+<header><div class="wrap bar">
+  <div class="brand"><img src="img/logo.svg" alt="Logo dodola" width="36" height="36" style="border-radius:10px">dodola</div>
+  <nav id="nav" aria-label="Menu utama"></nav>
+  <div id="pub" hidden><button data-go="v-home">Beranda</button><button data-go="fitur">Fitur</button><button data-go="kontak">Kontak</button></div>
+  <button id="tema" class="small" type="button"></button>
+  <button id="cta" class="small" hidden>Masuk</button>
+  <button id="out" class="small" hidden>Keluar</button>
+</div></header>
+
+<!-- [B] INTRO LOGO -->
+<div id="intro" role="dialog" aria-label="Intro dodola"><img id="introimg" src="img/intro.jpg" alt="dodola"></div>
+<!-- [C] ISI HALAMAN (diisi oleh script.js) -->
+<main class="wrap">
+  <!-- Halaman awal -->
+    <section class="view" id="v-home"></section>
+  <!-- Beranda pengguna -->
+    <section class="view" id="v-beranda"></section>
+  <!-- Peluang wilayah -->
+    <section class="view" id="v-peluang"></section>
+  <!-- Produk -->
+    <section class="view" id="v-produk"></section>
+  <!-- Keuangan -->
+    <section class="view" id="v-keuangan"></section>
+  <!-- Kalkulator HPP -->
+    <section class="view" id="v-hpp"></section>
+  <!-- Katalog online -->
+    <section class="view" id="v-toko"></section>
+  <!-- Masuk dan daftar -->
+    <section class="view" id="v-masuk"></section>
+  <!-- Langkah pendaftaran -->
+    <section class="view" id="v-mulai"></section>
+  <!-- Tampilan pembeli -->
+    <section class="view" id="v-pembeli"></section>
+</main>
+
+<!-- File JavaScript external -->
+<script src="lib/qrcode.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
