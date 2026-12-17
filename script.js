@@ -1916,6 +1916,39 @@
     $('cta').onclick = function() {
         daftarkan('masuk')
     };
+    /* Geser halaman pelan-pelan (easing), tidak melompat. */
+    var geserId = 0;
+
+    function geserKe(tujuan) {
+        var awal = window.pageYOffset,
+            maks = document.documentElement.scrollHeight - window.innerHeight;
+        tujuan = Math.max(0, Math.min(tujuan, maks));
+        var jarak = tujuan - awal;
+        if (Math.abs(jarak) < 2) return;
+        var dur = Math.min(1400, Math.max(700, Math.abs(jarak) * 0.8)),
+            t0 = null,
+            id = ++geserId;
+
+        function ease(t) {
+            return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+        }
+
+        function langkah(now) {
+            if (id !== geserId) return;
+            if (t0 === null) t0 = now;
+            var t = Math.min(1, (now - t0) / dur);
+            window.scrollTo(0, awal + jarak * ease(t));
+            if (t < 1) requestAnimationFrame(langkah)
+        }
+        requestAnimationFrame(langkah)
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach(function(e) {
+        window.addEventListener(e, function() {
+            geserId++
+        }, {
+            passive: true
+        })
+    });
     var tahan = false;
 
     function setPub(id) {
@@ -1930,11 +1963,14 @@
                 location.hash = 'home';
                 route()
             }
-            if (b.dataset.go === 'v-home') window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-            else $(b.dataset.go).scrollIntoView({
+            if (b.dataset.go === 'v-home') geserKe(0);
+            else if (b.dataset.go === 'fitur') {
+                /* judul "Fitur utama" berhenti tepat di bawah bar atas */
+                var jd = $('fitur').querySelector('h2') || $('fitur');
+                var hd = document.querySelector('header');
+                var tinggi = hd ? hd.getBoundingClientRect().bottom : 0;
+                geserKe(jd.getBoundingClientRect().top + window.pageYOffset - tinggi - 16)
+            } else $(b.dataset.go).scrollIntoView({
                 behavior: 'smooth',
                 block: 'center'
             });
