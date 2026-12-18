@@ -1627,3 +1627,18 @@ main .pl-pill.on {
         color: #e0eeea
     }
 }
+
+html {
+    scroll-behavior: smooth
+}
+
+#kontak {
+    scroll-margin-top: 110px
+}
+
+.footer-col a,
+footer .ft-col a {
+    display: block;
+    margin-top: 10px;
+    color: inherit
+}
