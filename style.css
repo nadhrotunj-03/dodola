@@ -1642,3 +1642,11 @@ footer .ft-col a {
     margin-top: 10px;
     color: inherit
 }
+
+footer .ft-go {
+    cursor: pointer
+}
+
+footer .ft-go:hover {
+    text-decoration: underline
+}
