@@ -1650,3 +1650,20 @@ footer .ft-go {
 footer .ft-go:hover {
     text-decoration: underline
 }
+
+footer .ft-soc {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px
+}
+
+footer .ft-soc a {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: #05292c
+}
+
+footer .ft-soc a:hover {
+    opacity: .7
+}
