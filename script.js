@@ -1907,9 +1907,22 @@
             '<div class="center" id="fitur"><h2>Fitur utama</h2></div><div class="cards">' + card('Peluang wilayah', SHOTS[0], 'Ketik alamat usahamu, lalu AI memetakan jenis usaha yang masih sepi pesaing dan yang sudah padat. Setiap hasil dilengkapi persentase peluang, estimasi modal, dan tautan cek di Google Maps.') + card('Kalkulator HPP', SHOTS[1], 'Masukkan biaya bahan untuk satu kali produksi. Aplikasi menghitung modal per unit, lalu menyarankan harga jual sesuai target margin supaya usahamu tidak rugi.') + card('Catatan keuangan', SHOTS[2], 'Catat uang masuk dan keluar setiap hari. Laba bersih dan grafik tujuh hari terakhir dihitung otomatis, jadi kamu langsung tahu usahamu untung atau belum.') + '</div>' +
             '<div class="center"><h2>Dibuat untuk pelaku UMKM pemula</h2><p>Mulai dari username dan nama usaha. Panduan langkah demi langkah menyesuaikan tahap usahamu.</p><button id="h-d2">Daftar sekarang</button></div>' +
             '<footer id="kontak"><div class="ft-brand"><div class="brand"><img src="' + LOGO + '" alt="" width="48" height="48" style="border-radius:14px">dodola</div><p>Dodola membantu pelaku UMKM pemula mencari peluang wilayah dengan AI, menghitung harga jual, mencatat keuangan, serta membuat katalog online untuk memperkenalkan produk. Pesanan tetap lewat WhatsApp.</p></div>' +
+            '<div class="ft-col"><b>Jelajahi</b><span class="ft-go" data-f="v-home">Beranda</span><span class="ft-go" data-f="fitur">Fitur</span><span class="ft-go" data-f="kontak">Kontak</span></div>' +
             '<div class="ft-col"><b>Fitur</b><span>Peluang wilayah (AI)</span><span>Kalkulator HPP</span><span>Catatan keuangan</span><span>Katalog online</span></div>' +
-            '<div class="ft-col"><b>Kontak</b><a href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Dodola151226@gmail.com">Email</a><a href="https://instagram.com/dodola" target="_blank" rel="noopener">Instagram</a></div>' +
+            '<div class="ft-col"><b>Kontak</b><span>Dodola151226@gmail.com</span><span>Instagram: dodola</span><span>Facebook: dodola</span></div>' +
             '<div class="ft-copy">&copy; 2026 dodola. Prototipe untuk lomba. Angka wilayah pada analisis bawaan adalah estimasi.</div></footer>';
+        document.querySelectorAll('.ft-go').forEach(function(b) {
+            b.onclick = function() {
+                if (b.dataset.f === 'v-home') window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                else $(b.dataset.f).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                })
+            }
+        });
         $('h-d').onclick = $('h-d2').onclick = function() {
             daftarkan('daftar')
         };
