@@ -1653,17 +1653,23 @@ footer .ft-go:hover {
 
 footer .ft-soc {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     margin-top: 16px
 }
 
 footer .ft-soc a {
     display: grid;
     place-items: center;
+    width: 38px;
+    height: 38px;
     margin: 0;
-    color: #05292c
+    border: 1.5px solid #05292c;
+    border-radius: 50%;
+    color: #05292c;
+    transition: background .2s, color .2s
 }
 
 footer .ft-soc a:hover {
-    opacity: .7
+    background: #05292c;
+    color: #fff
 }
